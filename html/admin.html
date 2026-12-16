@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management Portal — Ilocos Sur Tourism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <!-- ================= LOGIN SCREEN ================= -->
+    <div id="login-shell" class="login-shell">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="brand-monogram">IS</div>
+                <div>
+                    <h1>Ilocos Sur</h1>
+                    <div class="login-kicker">Provincial Tourism Office</div>
+                </div>
+            </div>
+            <p class="login-sub">Authorized personnel portal for managing tours, reservations, payments, and content.</p>
+
+            <div id="login-error" class="alert-error" role="alert"></div>
+
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="admin" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;margin-top:6px;">Sign In to Dashboard</button>
+            </form>
+
+            <div class="demo-creds">
+                <strong>Seeded Demo Accounts (RBAC)</strong><br>
+                Super Admin: <code>admin</code> / <code>password</code><br>
+                Tour Manager: <code>tourmanager</code> / <code>password</code><br>
+                Booking Officer: <code>bookingofficer</code> / <code>password</code>
+            </div>
+
+            <div style="text-align:center;margin-top:16px;">
+                <a href="index.html" class="back-link">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    Return to Public Tourism Portal
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN DASHBOARD SHELL ================= -->
+    <div id="admin-shell" class="admin-shell">
+        <aside class="sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-monogram">IS</div>
+                <div>
+                    <div class="brand-title">Ilocos Sur</div>
+                    <div class="brand-sub">Tourism Operations</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <div class="nav-section-label">Overview</div>
+                <button class="nav-item active" data-panel="dashboard" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+
+                <div class="nav-section-label">Operations</div>
+                <button class="nav-item" data-panel="bookings" data-perm="can_manage_bookings" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                    <span>Bookings</span>
+                    <span class="nav-badge" id="badge-pending-bookings" style="display:none;">0</span>
+                </button>
+                <button class="nav-item" data-panel="payments" data-perm="can_manage_bookings" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
+                    <span>Payments</span>
+                </button>
+                <button class="nav-item" data-panel="customers" data-perm="can_manage_bookings" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Customers</span>
+                </button>
+
+                <div class="nav-section-label">Catalog & Content</div>
+                <button class="nav-item" data-panel="destinations" data-perm="can_manage_tours" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Destinations</span>
+                </button>
+                <button class="nav-item" data-panel="hotels" data-perm="can_manage_tours" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                    <span>Partner Hotels</span>
+                </button>
+                <button class="nav-item" data-panel="packages" data-perm="can_manage_tours" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                    <span>Tour Packages</span>
+                </button>
+                <button class="nav-item" data-panel="reviews" data-perm="can_manage_reviews" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>Reviews</span>
+                    <span class="nav-badge" id="badge-pending-reviews" style="display:none;">0</span>
+                </button>
+                <button class="nav-item" data-panel="announcements" data-perm="can_manage_reviews" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                    <span>Announcements</span>
+                </button>
+
+                <div class="nav-section-label">System</div>
+                <button class="nav-item" data-panel="admins" data-perm="can_manage_admins" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>Admin Accounts</span>
+                </button>
+                <button class="nav-item" data-panel="reports" data-perm="can_view_reports" type="button">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    <span>Reports & Export</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-profile">
+                    <div class="user-avatar" id="admin-avatar-initials">AD</div>
+                    <div class="sidebar-user">
+                        <strong id="admin-name-display">—</strong>
+                        <small id="admin-role-display">—</small>
+                    </div>
+                </div>
+                <div class="sidebar-footer-links">
+                    <a href="index.html" class="sidebar-link">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                        Public Site
+                    </a>
+                    <button id="logout-btn" class="sidebar-link danger" type="button">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+                    </button>
+                    <div>
+                        <div class="topbar-kicker">Ilocos Sur Provincial Tourism Office</div>
+                        <h2 id="topbar-title" class="page-title">Dashboard Overview</h2>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button id="refresh-panel-btn" class="btn btn-outline btn-sm" type="button">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <!-- 1. DASHBOARD -->
+                <section id="panel-dashboard" class="panel active">
+                    <div class="kpi-grid" id="dashboard-kpis"></div>
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Bookings by Status</h3></div>
+                            <div id="chart-booking-statuses" class="bar-list"></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Top Destinations by Demand</h3></div>
+                            <div id="chart-top-destinations" class="bar-list"></div>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Recent Reservations</h3></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Ref</th><th>Traveler</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+                                    <tbody id="dash-recent-bookings"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Recent Admin Activity Log</h3></div>
+                            <div id="dash-recent-logs" class="activity-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. BOOKINGS -->
+                <section id="panel-bookings" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Customer Reservations</h3>
+                            <div class="toolbar">
+                                <input type="search" id="booking-search" class="form-control" placeholder="Search ref, name, email...">
+                                <select id="booking-status-filter" class="form-control">
+                                    <option value="All">All Statuses</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th><th>Customer</th><th>Trip</th><th>Departure</th>
+                                        <th>Hotel</th><th>Total</th><th>Booking</th><th>Payment</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookings-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PAYMENTS -->
+                <section id="panel-payments" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Payment Transactions</h3>
+                            <div class="toolbar">
+                                <select id="payment-status-filter" class="form-control">
+                                    <option value="All">All Payment Statuses</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Paid">Paid</option>
+                                    <option value="Failed">Failed</option>
+                                    <option value="Refunded">Refunded</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Txn Ref</th><th>Booking Ref</th><th>Customer</th><th>Method</th>
+                                        <th>Account</th><th>Amount</th><th>Status</th><th>Verified By</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payments-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. DESTINATIONS -->
+                <section id="panel-destinations" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Tourist Destinations</h3>
+                            <button class="btn btn-primary" id="btn-add-destination" type="button">+ Add Destination</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th><th>Category</th><th>Municipality</th><th>Entrance</th>
+                                        <th>Rating</th><th>Bookings</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="destinations-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. HOTELS -->
+                <section id="panel-hotels" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Partner Hotels & Accommodations</h3>
+                            <button class="btn btn-primary" id="btn-add-hotel" type="button">+ Add Hotel</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Hotel Name</th><th>Municipality</th><th>Tier</th><th>Rate / Night</th>
+                                        <th>Rating</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hotels-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. TOUR PACKAGES -->
+                <section id="panel-packages" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Curated Tour Packages & Routes</h3>
+                            <button class="btn btn-primary" id="btn-add-package" type="button">+ Create Tour Package</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Package Title</th><th>Duration</th><th>Tier</th><th>Mode</th>
+                                        <th>Base Price</th><th>Stops</th><th>Featured</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="packages-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. CUSTOMERS -->
+                <section id="panel-customers" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Registered Customers</h3>
+                            <div class="toolbar">
+                                <input type="search" id="customer-search" class="form-control" placeholder="Search name, email, nationality...">
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th><th>Email</th><th>Phone</th><th>Nationality</th>
+                                        <th>Bookings</th><th>Total Paid</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. REVIEWS -->
+                <section id="panel-reviews" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Visitor Reviews & Feedback Moderation</h3>
+                            <div class="toolbar">
+                                <select id="review-status-filter" class="form-control">
+                                    <option value="All">All Reviews</option>
+                                    <option value="Pending">Pending Approval</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Hidden">Hidden</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Destination</th><th>Reviewer</th><th>Rating</th><th>Comment</th>
+                                        <th>Date</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reviews-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. ANNOUNCEMENTS -->
+                <section id="panel-announcements" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Public Portal Announcements & Advisories</h3>
+                            <button class="btn btn-primary" id="btn-add-announcement" type="button">+ New Announcement</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Title</th><th>Type</th><th>Message</th><th>Schedule</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="announcements-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. ADMIN ACCOUNTS -->
+                <section id="panel-admins" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Administrator Accounts & RBAC Roles</h3>
+                            <button class="btn btn-primary" id="btn-add-admin" type="button">+ Add Admin</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Username</th><th>Full Name</th><th>Email</th><th>Role</th>
+                                        <th>Last Login</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admins-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. REPORTS & ANALYTICS -->
+                <section id="panel-reports" class="panel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">CSV Data Exports</h3>
+                            <div class="toolbar">
+                                <a class="btn btn-primary btn-sm" href="../backend/api/admin_api.php?action=export_csv&type=bookings">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    Bookings CSV
+                                </a>
+                                <a class="btn btn-accent btn-sm" href="../backend/api/admin_api.php?action=export_csv&type=payments">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    Payments CSV
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="../backend/api/admin_api.php?action=export_csv&type=customers">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    Customers CSV
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="../backend/api/admin_api.php?action=export_csv&type=destinations">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                    Destinations CSV
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Monthly Revenue Summary</h3></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Month</th><th>Bookings</th><th>Paid Revenue</th><th>Pending</th><th>Refunded</th></tr></thead>
+                                    <tbody id="rep-monthly-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Revenue by Payment Method</h3></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Method</th><th>Transactions</th><th>Paid Total</th><th>Pending Total</th></tr></thead>
+                                    <tbody id="rep-payment-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Bookings by Budget Tier</h3></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Budget Tier</th><th>Bookings</th><th>Avg Value</th><th>Gross Value</th></tr></thead>
+                                    <tbody id="rep-budget-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3 class="card-title">Destination Performance</h3></div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Destination</th><th>Category</th><th>Rating</th><th>Reviews</th><th>Bookings</th></tr></thead>
+                                    <tbody id="rep-dest-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Reusable Dynamic Modal -->
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 id="modal-title" style="margin:0;font-size:19px;">Details</h3>
+                <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+            <div id="modal-foot" class="modal-foot"></div>
+        </div>
+    </div>
+
+    <div id="admin-toast" class="toast"></div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

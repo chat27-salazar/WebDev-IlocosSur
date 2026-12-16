@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilocos Sur Tourism Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <img src="../images/ilocos-sur-front.png" class="loading-screen-bg" alt="Ilocos Sur Background">
+        <img id="kalesa-anim" src="../images/kalesa-animation.png" class="loading-screen-kalesa" alt="Kalesa">
+    </div>
+
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo-group nav-logo-clickable" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <span class="nav-brand-mark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9"/><path d="M19 21V9"/><path d="M9 21V9"/><path d="M15 21V9"/><path d="M2 9h20L12 3 2 9z"/></svg>
+                </span>
+                <div class="logo-text">Ilocos Sur</div>
+            </div>
+            <div class="nav-links-group">
+                <div class="nav-link" data-target=".grid-section">Destinations</div>
+                <div class="nav-link" data-target=".map-section">Interactive Map</div>
+                <div class="nav-link" data-target=".tour-route-section">Tour Route</div>
+                <div class="nav-link" data-target=".footer">About</div>
+                <button id="open-lookup-btn" class="nav-btn-ghost" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    My Booking
+                </button>
+                <a href="admin.html" class="nav-btn-ghost">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                    Admin
+                </a>
+                <button id="plan-trip-btn" class="btn-primary plan-trip-btn" type="button">Plan a Trip</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-wrapper hero-bg-img">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-content">
+            <div class="badge badge-accent hero-eyebrow">ILOCOS SUR, PHILIPPINES</div>
+            <h1 class="hero-title">Discover the Beauty<br/>of Ilocos Sur</h1>
+            <p class="hero-desc">Explore heritage sites, beaches, churches, and hidden gems of the Ilocos.</p>
+
+            <button id="start-exploring-btn" class="btn-primary" data-target=".grid-section" type="button">
+                Start Exploring
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:8px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-dest-count">9+</div>
+                    <div class="stat-label">Top Destinations</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1572</div>
+                    <div class="stat-label">Founded</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">UNESCO</div>
+                    <div class="stat-label">Heritage Site</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Admin-Managed Announcements Banner -->
+    <section id="announcements-bar" class="announcements-bar" aria-label="Tourism Announcements">
+        <div id="announcements-inner" class="announcements-inner"></div>
+    </section>
+
+    <main>
+        <section class="grid-section">
+            <h2 class="section-title">Destinations</h2>
+            <p class="section-subtitle">Filter by category or search to find your perfect Ilocos Sur adventure</p>
+
+            <div class="grid-search-wrap">
+                <span class="grid-search-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input type="search" id="dest-search-input" class="grid-search-input" placeholder="Search Vigan, beaches, waterfalls, churches...">
+            </div>
+
+            <div class="filter-bar" id="filter-bar">
+                <div class="filter-chip active" data-filter="all">All</div>
+            </div>
+
+            <div class="destination-grid" id="destination-grid">
+                <p style="grid-column: 1 / -1; text-align: center; color: #6B7280;">Loading live Ilocos Sur destinations...</p>
+            </div>
+            <div id="no-results-msg" class="no-results-msg">
+                No destinations match your filter or search query yet.
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-container">
+                <h2 class="section-title map-section-title">Interactive Map</h2>
+                <p class="section-subtitle">Click any marker or destination to let your guide bring you there</p>
+
+                <div class="map-controls">
+                    <button id="tricycle-btn" class="vehicle-mode-btn active" type="button">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+                        Tricycle Mode
+                    </button>
+                    <button id="kalesa-btn" class="vehicle-mode-btn inactive" type="button">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M4 17H2v-5l3-4h9l4 4v5h-1"/><path d="M10 17h4"/></svg>
+                        Kalesa Mode
+                    </button>
+                </div>
+
+                <div class="map-layout">
+                    <div class="destinations-sidebar" id="destinations-container">
+                        <div class="destinations-sidebar-header">All Destinations</div>
+                    </div>
+
+                    <div class="map-canvas map-canvas-bg">
+                        <img src="../images/ilocos-sur-map.png" class="map-canvas-img" alt="Ilocos Sur Interactive Map">
+
+                        <!-- Dynamically populated clickable markers -->
+                        <div id="map-markers-layer"></div>
+
+                        <div id="tour-vehicle" class="map-shape tour-vehicle-wrapper">
+                            <div id="vehicle-pulse" class="vehicle-pulse"></div>
+                            <img id="vehicle-img" src="../images/tricycle-mode.png" onerror="this.src='https://placehold.co/70x70'" alt="Vehicle" class="tour-vehicle-img">
+                        </div>
+
+                        <div class="map-legend" id="map-legend"></div>
+                    </div>
+                </div>
+
+                <div class="map-detail-card map-detail-card-margin">
+                    <div class="map-detail-img-wrap">
+                        <img id="map-detail-img" src="../images/vigan-heritage-village.png" onerror="this.src='https://placehold.co/600x400'" alt="Destination Detail" />
+                        <div class="badge map-detail-tag-badge" id="map-detail-tag">Heritage</div>
+                    </div>
+                    <div class="map-detail-content">
+                        <h3 id="map-detail-title" class="map-detail-title-text">Vigan Heritage Village</h3>
+                        <p class="map-detail-reviews-wrap">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="#D97706" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span id="map-detail-reviews" class="map-detail-reviews-text">4.9 (verified reviews)</span>
+                        </p>
+                        <p id="map-detail-desc" class="map-detail-desc-text">UNESCO World Heritage colonial town with cobblestone streets.</p>
+
+                        <div class="info-grid">
+                            <div class="info-box">
+                                <div class="info-label">HOURS</div>
+                                <div class="info-value" id="map-detail-hours">6:00 AM – 6:00 PM</div>
+                            </div>
+                            <div class="info-box">
+                                <div class="info-label">ENTRANCE</div>
+                                <div class="info-value" id="map-detail-entrance">Free</div>
+                            </div>
+                        </div>
+                        <p id="map-detail-distance" class="map-detail-distance-text">0 km from Vigan · town center</p>
+                        <button id="map-explore-btn" class="btn-primary map-explore-btn" type="button">Explore More & Reviews →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tour-route-section">
+            <div class="tour-route-inner">
+                <div class="tour-route-header-wrap">
+                    <div class="badge badge-accent tour-route-badge">SUGGESTED TOUR ROUTE</div>
+                    <h2 class="section-title" id="tour-route-title">A Perfect Day in Ilocos Sur</h2>
+                    <p class="section-subtitle" id="tour-route-subtitle">Curated daily stops managed by the Ilocos Sur Tourism Portal.</p>
+                </div>
+
+                <div class="tour-route-content">
+                    <div class="tour-timeline" id="tour-timeline"></div>
+
+                    <div class="tour-detail-display">
+                        <img id="tour-detail-img" src="../images/vigan-heritage-village.png" onerror="this.src='https://placehold.co/400x300'" alt="Tour stop">
+                        <div class="tour-detail-body">
+                            <div id="tour-detail-badge" class="badge tour-detail-badge-style">Stop 1 · 8:00 AM</div>
+                            <h3 id="tour-detail-title" class="tour-detail-title-text">Vigan Heritage Village</h3>
+                            <p id="tour-detail-desc" class="tour-detail-desc-text">Start your day exploring the UNESCO-listed cobblestone streets before the crowds arrive.</p>
+                            <div class="tour-actions-row">
+                                <button id="tour-start-btn" class="btn-primary tour-start-btn" type="button">View on Map</button>
+                                <a id="tour-book-pkg-btn" href="planner.html" class="btn-secondary-outline">Book Route →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3 class="footer-col-title">Ilocos Sur Tourism</h3>
+                <p class="footer-about-text">Discover the heritage, culture, and natural wonders of Ilocos Sur, Philippines. Your gateway to the Ilocandia experience.</p>
+            </div>
+            <div>
+                <h3 class="footer-col-title">Explore</h3>
+                <div class="footer-links">
+                    <span class="footer-clickable-link" onclick="document.querySelector('.grid-section').scrollIntoView({behavior: 'smooth'})">Destinations</span>
+                    <span class="footer-clickable-link" onclick="document.querySelector('.map-section').scrollIntoView({behavior: 'smooth'})">Interactive Map</span>
+                    <span class="footer-clickable-link" onclick="document.querySelector('.tour-route-section').scrollIntoView({behavior: 'smooth'})">Tour Route</span>
+                    <a href="planner.html" style="color:inherit;text-decoration:none;">Plan & Book a Trip</a>
+                    <a href="admin.html" style="color:#FFB74D;text-decoration:none;font-weight:600;">Admin Management Portal →</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-col-title">Tourism Office</h3>
+                <div class="footer-links">
+                    <span class="footer-info-line">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Plaza Salcedo, Vigan City
+                    </span>
+                    <span class="footer-info-line">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        +63 (077) 722-2401
+                    </span>
+                    <span class="footer-info-line">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        tourism@ilocossur.gov.ph
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Ilocos Sur Tourism Portal. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Explore More & Reviews Modal -->
+    <div id="explore-modal-overlay">
+        <div>
+            <button id="close-explore-modal" type="button" aria-label="Close">&times;</button>
+
+            <div>
+                <div>
+                    <div>
+                        <img id="modal-ext-img" src="../images/vigan-heritage-village.png" alt="Destination Background">
+                    </div>
+                    <div></div>
+                    <div></div>
+
+                    <div>
+                        <div style="color:#ffffff;display:flex;align-items:center;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div id="modal-ext-dist">~0 min away</div>
+                    </div>
+
+                    <div>
+                        <div>
+                            <div id="modal-ext-category-bg">
+                                <div id="modal-ext-category">Heritage</div>
+                            </div>
+                            <div id="modal-ext-best-time">Best: Early morning (6–9 AM)</div>
+                        </div>
+                        <div>
+                            <div id="modal-ext-title">Vigan Heritage Village</div>
+                        </div>
+                        <div>
+                            <div>
+                                <div id="modal-ext-stars"></div>
+                                <div id="modal-ext-rating">4.9</div>
+                                <div id="modal-ext-duration">· 3–4 hours</div>
+                                <div id="modal-ext-municipality">· Vigan City, Ilocos Sur</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div>
+                        <div>
+                            <div>
+                                <div>
+                                    <div style="display:flex;">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                    </div>
+                                </div>
+                                <div>Historical Background</div>
+                            </div>
+                            <div id="modal-ext-history"></div>
+                        </div>
+
+                        <div>
+                            <div>
+                                <div>
+                                    <div style="display:flex;">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9"/><path d="M19 21V9"/><path d="M9 21V9"/><path d="M15 21V9"/><path d="M2 9h20L12 3 2 9z"/></svg>
+                                    </div>
+                                </div>
+                                <div>Cultural Significance</div>
+                            </div>
+                            <div id="modal-ext-culture"></div>
+                        </div>
+
+                        <div>
+                            <div>Why Visitors Love This Place</div>
+                            <div id="modal-ext-love"></div>
+                        </div>
+
+                        <!-- Live Reviews + Submit Review Form -->
+                        <div class="modal-reviews-section">
+                            <div class="modal-reviews-title">
+                                <span>Visitor Reviews</span>
+                            </div>
+                            <div id="modal-reviews-list" class="reviews-list"></div>
+
+                            <form id="modal-review-form" class="review-form">
+                                <strong style="font-size:13px;color:#1A2332;">Leave a Review</strong>
+                                <div class="review-form-row">
+                                    <input type="text" name="reviewer_name" class="review-input" placeholder="Your Name" required>
+                                    <input type="email" name="reviewer_email" class="review-input" placeholder="Your Email" required>
+                                </div>
+                                <select name="rating" class="review-input" required>
+                                    <option value="5">5 / 5 — Excellent</option>
+                                    <option value="4">4 / 5 — Very Good</option>
+                                    <option value="3">3 / 5 — Good</option>
+                                    <option value="2">2 / 5 — Fair</option>
+                                    <option value="1">1 / 5 — Poor</option>
+                                </select>
+                                <textarea name="comment" class="review-input" rows="2" placeholder="Share your experience (at least 10 characters)..." required></textarea>
+                                <button type="submit" class="review-submit-btn">Submit Review</button>
+                                <div id="review-feedback" class="review-feedback"></div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div>Travel Info</div>
+
+                        <div>
+                            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                            <div>
+                                <div>Opening Hours</div>
+                                <div id="modal-ext-hours">6:00 AM – 6:00 PM</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></div>
+                            <div>
+                                <div>Entrance Fee</div>
+                                <div id="modal-ext-entrance">Free</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
+                            <div>
+                                <div>Parking</div>
+                                <div id="modal-ext-parking">Available nearby</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+                            <div>
+                                <div>SAFETY NOTE</div>
+                                <div id="modal-ext-safety">Stay hydrated and follow local guidelines.</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div>Suggested Hotels Nearby</div>
+                            <div id="modal-ext-hotels"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Status Lookup Modal -->
+    <div id="lookup-modal-overlay" class="lookup-overlay">
+        <div class="lookup-box">
+            <button id="close-lookup-modal" class="lookup-close" type="button" aria-label="Close">&times;</button>
+            <h2 style="font-size:24px;margin-bottom:6px;">Track Your Booking</h2>
+            <p style="font-size:13px;color:#6B7280;margin-bottom:18px;">Enter your Booking Reference (e.g., <code>ILS-2026-1001</code>) and email address to view your live reservation and payment status.</p>
+            <form id="lookup-booking-form" style="display:flex;flex-direction:column;gap:12px;">
+                <input type="text" id="lookup-ref" class="review-input" placeholder="Booking Reference (e.g., ILS-2026-1001)" required>
+                <input type="email" id="lookup-email" class="review-input" placeholder="Email Address used when booking" required>
+                <button type="submit" class="btn-primary" style="padding:12px;font-size:14px;">Check Reservation Status</button>
+            </form>
+            <div id="lookup-result-output"></div>
+        </div>
+    </div>
+
+    <script src="../js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilocos Sur Trip Planner & Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/planner.css">
+</head>
+
+<body>
+
+    <div class="modal-container">
+        <div class="modal-header">
+            <button class="close-btn" type="button" onclick="window.location.href='index.html'" aria-label="Back to Home">&times;</button>
+            <div class="modal-header-bg-circle"></div>
+
+            <div class="header-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                ILOCOS SUR TRIP PLANNER
+            </div>
+            <h1 class="header-title">Craft Your Perfect Journey</h1>
+            <p class="header-subtitle">Build a personalized itinerary and secure your Ilocos Sur adventure</p>
+
+            <div class="progress-wrapper">
+                <div class="progress-line-bg"></div>
+                <div class="progress-line-fill" id="progress-fill" style="width: 0%;"></div>
+
+                <div class="progress-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Travelers</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Dates</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Destinations</div>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Budget</div>
+                </div>
+                <div class="progress-step" data-step="5">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Your Itinerary</div>
+                </div>
+                <div class="progress-step" data-step="6">
+                    <div class="step-circle">6</div>
+                    <div class="step-label">Booking</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-body" id="modal-body">
+            <div id="step-error-msg" class="step-error-msg" role="alert"></div>
+
+            <div class="step-content active" id="step-1">
+                <h2 class="section-heading">Who are you traveling with?</h2>
+                <p class="section-subheading">We'll tailor your experience to match your group</p>
+
+                <div class="options-grid" id="traveler-type-grid">
+                    <div class="option-card" data-value="Solo">
+                        <div class="option-icon-circle">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                        </div>
+                        <div class="option-title">Solo Traveler</div>
+                        <div class="option-desc">Freedom to explore at your own pace</div>
+                    </div>
+                    <div class="option-card" data-value="Couple">
+                        <div class="option-icon-circle">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="option-title">Couple</div>
+                        <div class="option-desc">Romantic getaway for two</div>
+                    </div>
+                    <div class="option-card" data-value="Family">
+                        <div class="option-icon-circle">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <div class="option-title">Family</div>
+                        <div class="option-desc">Fun for all ages</div>
+                    </div>
+                    <div class="option-card" data-value="Group">
+                        <div class="option-icon-circle">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                        </div>
+                        <div class="option-title">Friends / Group</div>
+                        <div class="option-desc">Adventure with your crew</div>
+                    </div>
+                </div>
+
+                <div class="group-size-control">
+                    <div class="group-size-label">Group Size</div>
+                    <button class="btn-circle btn-minus" id="btn-minus" type="button">-</button>
+                    <div class="group-size-value" id="group-size-val">1</div>
+                    <button class="btn-circle btn-plus" id="btn-plus" type="button">+</button>
+                </div>
+            </div>
+
+            <div class="step-content" id="step-2">
+                <h2 class="section-heading">When are you visiting?</h2>
+                <p class="section-subheading">Pick your travel dates and how long you'll stay</p>
+
+                <label for="start-date" style="font-weight: 700; color: #1A2332; font-size: 14px; margin-bottom: 8px; display: block;">Start Date (optional — auto-fills booking dates)</label>
+                <input type="date" class="input-field" id="start-date">
+
+                <label style="font-weight: 700; color: #1A2332; font-size: 14px; margin-bottom: 8px; display: block;">Trip Duration</label>
+                <div class="duration-grid" id="duration-grid">
+                    <div class="duration-card" data-value="2">
+                        <div class="duration-num">2</div>
+                        <div class="duration-text">days</div>
+                    </div>
+                    <div class="duration-card selected" data-value="3">
+                        <div class="duration-num">3</div>
+                        <div class="duration-text">days</div>
+                    </div>
+                    <div class="duration-card" data-value="4">
+                        <div class="duration-num">4</div>
+                        <div class="duration-text">days</div>
+                    </div>
+                    <div class="duration-card" data-value="5">
+                        <div class="duration-num">5</div>
+                        <div class="duration-text">days</div>
+                    </div>
+                    <div class="duration-card" data-value="6">
+                        <div class="duration-num">6</div>
+                        <div class="duration-text">days</div>
+                    </div>
+                    <div class="duration-card" data-value="7">
+                        <div class="duration-num">7</div>
+                        <div class="duration-text">days</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    </div>
+                    <div class="info-box-content">
+                        <h4>Best time to visit</h4>
+                        <p>November to April — dry season with clear skies and cool evenings perfect for heritage walks.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content" id="step-3">
+                <h2 class="section-heading">Where do you want to go?</h2>
+                <p class="section-subheading">Select one or more live destinations from our Ilocos Sur catalog</p>
+
+                <div class="options-grid" style="grid-template-columns: repeat(3, 1fr);" id="dest-grid">
+                    <p style="grid-column:1/-1;color:#6B7280;font-size:14px;">Loading destinations...</p>
+                </div>
+            </div>
+
+            <div class="step-content" id="step-4">
+                <h2 class="section-heading">What's your budget range?</h2>
+                <p class="section-subheading">We'll tailor dining tips, tour pacing, and your cost estimate to match</p>
+
+                <div class="options-grid" style="grid-template-columns: 1fr 1fr;" id="budget-grid">
+                    <div class="option-card budget-card" data-value="Budget">
+                        <div class="budget-card-inner">
+                            <div class="option-icon-circle sm">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                            </div>
+                            <div>
+                                <div class="option-title">Budget</div>
+                                <div class="budget-amount">₱1,000–2,500/day</div>
+                                <div class="option-desc">Local transport, carinderia meals</div>
+                            </div>
+                        </div>
+                        <div class="budget-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    </div>
+                    <div class="option-card budget-card" data-value="Mid-Range">
+                        <div class="budget-card-inner">
+                            <div class="option-icon-circle sm">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                            </div>
+                            <div>
+                                <div class="option-title">Mid-Range</div>
+                                <div class="budget-amount">₱2,500–6,000/day</div>
+                                <div class="option-desc">Comfortable hotels, local restaurants</div>
+                            </div>
+                        </div>
+                        <div class="budget-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    </div>
+                    <div class="option-card budget-card" data-value="Premium">
+                        <div class="budget-card-inner">
+                            <div class="option-icon-circle sm">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <div>
+                                <div class="option-title">Premium</div>
+                                <div class="budget-amount">₱6,000–15,000/day</div>
+                                <div class="option-desc">Boutique inns, curated dining</div>
+                            </div>
+                        </div>
+                        <div class="budget-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    </div>
+                    <div class="option-card budget-card" data-value="Luxury">
+                        <div class="budget-card-inner">
+                            <div class="option-icon-circle sm">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+                            </div>
+                            <div>
+                                <div class="option-title">Luxury</div>
+                                <div class="budget-amount">₱15,000+/day</div>
+                                <div class="option-desc">Heritage villas, private tours</div>
+                            </div>
+                        </div>
+                        <div class="budget-check"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content" id="step-5">
+                <div class="itinerary-pills" id="it-pills"></div>
+
+                <div class="itinerary-header-row">
+                    <h2 class="section-heading" id="it-title" style="margin: 0;">Your Custom Ilocos Sur Itinerary</h2>
+                    <div class="itinerary-actions">
+                        <button class="itinerary-action-btn" id="btn-share-itinerary" type="button" title="Copy itinerary text">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </button>
+                        <button class="itinerary-action-btn" type="button" onclick="window.print()" title="Print itinerary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="day-selector" id="day-selector"></div>
+                <div class="timeline" id="timeline-container"></div>
+            </div>
+
+            <div class="step-content" id="step-6">
+                <h2 class="section-heading">Passenger & Booking Details</h2>
+                <p class="section-subheading">Provide your details to confirm and store your trip in our reservation system.</p>
+
+                <form id="booking-form" style="display: flex; flex-direction: column; gap: 24px;">
+                    <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E5E7EB;">
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: #1E88E5;">1. Personal Information</h3>
+                        <div class="booking-grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div><label style="font-size: 12px; font-weight: 600;">Full Name</label><input type="text"
+                                    name="full_name" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    placeholder="Juan Dela Cruz" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Date of Birth</label><input
+                                    type="date" name="dob" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Gender</label><select name="gender"
+                                    class="input-field" style="margin-bottom:0; padding: 10px;" required>
+                                    <option value="">Select Gender</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Nationality</label><input type="text"
+                                    name="nationality" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    placeholder="Filipino" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Email</label><input type="email"
+                                    name="email" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    placeholder="juan@example.com" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Phone Number</label><input type="tel"
+                                    name="phone" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    placeholder="+63 912 345 6789" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Passport / ID Number</label><input
+                                    type="text" name="passport_number" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" placeholder="P1234567A" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">ID Expiry Date</label><input
+                                    type="date" name="passport_expiry" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" required></div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E5E7EB;">
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: #1E88E5;">2. Travel & Transport Details</h3>
+                        <div class="booking-grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div><label style="font-size: 12px; font-weight: 600;">Trip Type</label><select
+                                    name="trip_type" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select Trip Type</option>
+                                    <option>One-way</option>
+                                    <option selected>Round-trip</option>
+                                    <option>Multi-city</option>
+                                </select></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Number of Travelers</label><input
+                                    type="number" name="travelers_count" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" min="1" max="30" value="1" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Origin City</label><input type="text"
+                                    name="origin" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    placeholder="Manila" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Destination</label><input type="text"
+                                    name="destination" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    value="Ilocos Sur" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Departure Date</label><input
+                                    type="date" name="departure_date" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Return Date</label><input type="date"
+                                    name="return_date" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Travel Class / Mode</label><select
+                                    name="flight_class" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select Class</option>
+                                    <option selected>Economy</option>
+                                    <option>Business</option>
+                                    <option>First</option>
+                                    <option>Land Transport</option>
+                                </select></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Seat Preference</label><select
+                                    name="seat_preference" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select Preference</option>
+                                    <option>Not Available (N/A)</option>
+                                    <option selected>Window</option>
+                                    <option>Aisle</option>
+                                    <option>Middle</option>
+                                </select></div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E5E7EB;">
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: #1E88E5;">3. Accommodation Details</h3>
+                        <div class="booking-grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div><label style="font-size: 12px; font-weight: 600;">Partner Hotel</label><select
+                                    id="hotel-select" name="hotel_name" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Loading hotels...</option>
+                                </select></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Room Type</label><select
+                                    name="room_type" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select Room Type</option>
+                                    <option selected>Standard</option>
+                                    <option>Deluxe</option>
+                                    <option>Suite</option>
+                                </select></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Check-in Date</label><input
+                                    type="date" name="check_in" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Check-out Date</label><input
+                                    type="date" name="check_out" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Number of Guests</label><input
+                                    type="number" name="hotel_guests" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" min="1" max="30" value="1" required></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Meal Preference</label><select
+                                    name="meal_preference" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select Meal</option>
+                                    <option>Not Available (N/A)</option>
+                                    <option selected>Standard</option>
+                                    <option>Vegetarian</option>
+                                    <option>Vegan</option>
+                                    <option>Halal</option>
+                                </select></div>
+                        </div>
+                        <div style="margin-top: 16px;"><label style="font-size: 12px; font-weight: 600;">Special Assistance/Requests</label>
+                            <select name="special_requests" class="input-field" style="margin-bottom:0; padding: 10px;" required>
+                                <option selected>Not Available (N/A)</option>
+                                <option>Wheelchair Access</option>
+                                <option>Hearing Impaired Support</option>
+                                <option>Visually Impaired Support</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E5E7EB;">
+                        <h3 style="font-size: 16px; margin-bottom: 16px; color: #1E88E5;">4. Payment & Protection</h3>
+                        <div class="booking-grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div><label style="font-size: 12px; font-weight: 600;">Travel Insurance (+₱350/traveler)</label><select
+                                    name="travel_insurance" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select</option>
+                                    <option>Yes</option>
+                                    <option selected>No</option>
+                                </select></div>
+                            <div><label style="font-size: 12px; font-weight: 600;">Payment Method</label><select
+                                    name="payment_method" class="input-field" style="margin-bottom:0; padding: 10px;"
+                                    required>
+                                    <option value="">Select Method</option>
+                                    <option>Credit Card</option>
+                                    <option>Debit Card</option>
+                                    <option>GCash</option>
+                                    <option>Bank Transfer</option>
+                                    <option>Cash</option>
+                                </select></div>
+                            <div style="grid-column: span 2;"><label style="font-size: 12px; font-weight: 600;">Card / Account Number (only last 4 digits are stored securely)</label><input type="text" name="card_number" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" placeholder="xxxx-xxxx-xxxx-4242" required></div>
+                            <div style="grid-column: span 2;"><label style="font-size: 12px; font-weight: 600;">Billing Address</label><input type="text" name="billing_address" class="input-field"
+                                    style="margin-bottom:0; padding: 10px;" placeholder="123 Mabini St., Vigan City"
+                                    required></div>
+                        </div>
+
+                        <div class="cost-summary-box" style="margin-top: 18px;">
+                            <div class="cost-summary-title">Estimated Trip Cost Breakdown</div>
+                            <div class="cost-row"><span>Guided Tour & Logistics</span><span id="est-tour">₱0.00</span></div>
+                            <div class="cost-row"><span>Destination Entrance Fees</span><span id="est-entrance">₱0.00</span></div>
+                            <div class="cost-row"><span>Accommodation</span><span id="est-hotel">₱0.00</span></div>
+                            <div class="cost-row"><span>Travel Insurance</span><span id="est-insurance">₱0.00</span></div>
+                            <div class="cost-row total"><span>Estimated Total</span><span id="est-total">₱0.00</span></div>
+                        </div>
+
+                        <div style="margin-top: 16px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" name="terms_accepted" id="terms" required style="width: 16px; height: 16px;">
+                            <label for="terms" style="font-size: 13px; color: #4B5563;">I accept the Terms & Conditions and confirm my booking details.</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="footer-left">
+                <button class="btn-back" id="btn-prev" type="button" style="visibility: hidden;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg> Back
+                </button>
+            </div>
+
+            <div class="step-indicator" id="step-indicator">Step 1 of 6</div>
+
+            <div id="footer-actions">
+                <button class="btn-action" id="btn-next" type="button">
+                    Next Step <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-modal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 999999; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; padding: 16px;">
+        <div
+            style="background: white; padding: 36px; border-radius: 20px; text-align: center; max-width: 440px; width: 100%; box-shadow: 0 0 40px rgba(255, 143, 0, 0.4), 0 10px 30px rgba(0,0,0,0.3);">
+            <div class="success-icon-circle">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2 style="font-family: 'Playfair Display', serif; color: #1A2332; margin-bottom: 8px;">Booking Confirmed!</h2>
+            <p style="color: #6B7280; font-size: 14px; margin-bottom: 12px;">Your personalized Ilocos Sur itinerary has been saved. Use your booking reference on the homepage to track your status.</p>
+            <div class="ref-box">
+                <div><strong>Booking Reference:</strong> <span id="success-ref">—</span></div>
+                <div><strong>Transaction Ref:</strong> <span id="success-txn">—</span></div>
+                <div><strong>Total Amount:</strong> <span id="success-total">—</span></div>
+            </div>
+            <button class="btn-action" type="button"
+                style="width: 100%; justify-content: center; box-shadow: 0 0 15px rgba(255, 143, 0, 0.5);"
+                onclick="window.location.href='index.html'">Return to Home</button>
+        </div>
+    </div>
+
+    <div id="planner-toast" class="toast-mini"></div>
+
+    <script src="../js/planner.js"></script>
+</body>
+
+</html>
